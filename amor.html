@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Para o meu amor ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Georgia', serif;
+      background: linear-gradient(#1a1a1a, #3b0a45);
+      color: white;
+      text-align: center;
+      overflow-x: hidden;
+    }
+    .container {
+      padding: 40px;
+      max-width: 900px;
+      margin: auto;
+    }
+    h1 { font-size: 3em; }
+
+    input {
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      margin-top: 10px;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 1.1em;
+      border: none;
+      border-radius: 10px;
+      background: #ff4d6d;
+      color: white;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button:hover { background: #ff1e4d; }
+
+    .carta {
+      display: none;
+      margin-top: 30px;
+      background: rgba(255,255,255,0.05);
+      padding: 30px;
+      border-radius: 15px;
+      animation: aparecer 1s ease;
+    }
+
+    @keyframes aparecer {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    p { font-size: 1.2em; line-height: 1.7; text-align: justify; }
+
+    .foto {
+      width: 250px;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 0 20px rgba(255, 0, 100, 0.5);
+    }
+
+    .heart {
+      position: fixed;
+      top: -10px;
+      font-size: 20px;
+      animation: cair 5s linear infinite;
+      color: #ff4d6d;
+    }
+
+    @keyframes cair {
+      to {
+        transform: translateY(100vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>💌 Uma carta para você</h1>
+
+    <p>Qual meu doce favorito? 💖</p>
+    <input type="password" id="senha" placeholder="Digite a resposta">
+    <br>
+    <button onclick="verificarSenha()">Abrir carta ❤️</button>
+
+    <div id="carta" class="carta">
+      <img src="sua-foto.jpg" class="foto">
+
+      <p>Meu amor,</p>
+
+      <p>Se alguém encontrasse esta carta daqui a muitos anos, talvez pensasse que ela veio de um tempo antigo. Daqueles em que as palavras eram escritas com calma, onde o amor não tinha pressa, só verdade. E é assim que eu quero falar de nós.</p>
+
+      <p>Há um ano, o acaso resolveu brincar comigo. Em um dia qualquer, em um jogo bobo e engraçado, sem expectativas, eu te encontrei. Ou talvez tenha sido o amor que me encontrou através de você. Quem diria que, em meio a risadas simples e conversas despretensiosas, eu estava virando a página mais importante da minha vida?</p>
+
+      <p>Desde então, tudo mudou sem fazer barulho. Como se o mundo tivesse aprendido a respirar diferente. Com você, eu aprendi que o amor não precisa ser grandioso o tempo todo — ele pode ser um toque suave, uma presença firme, alguém que fica. Alguém que cuida mesmo quando não sabe exatamente como, mas tenta todos os dias.</p>
+
+      <p>Você esteve ao meu lado quando eu precisei de abrigo. Me segurou com delicadeza quando eu estava frágil. Me ensinou que amor também é paciência, silêncio, e mãos estendidas mesmo à distância. Você me cuidou de um jeito que não machuca, de um jeito que acalma.</p>
+
+      <p>Nosso amor parece aquelas histórias antigas escritas à mão, onde cada palavra tem peso e cada linha guarda sentimento. Um amor que não foi planejado, mas foi escolhido. Um amor que não grita, mas permanece. Um amor que vira página sem medo, mesmo sem saber exatamente o que vem depois — porque sabe que não está sozinho.</p>
+
+      <p>Hoje celebramos um ano. Um ano de nós. De encontros improváveis, de cuidado diário, de amor construído com verdade. E se o futuro for feito de páginas, eu quero continuar virando todas elas com você, uma por uma, com o coração aberto e a certeza de que foi você — desde aquele dia simples, naquele jogo engraçado — que mudou tudo.</p>
+
+      <p><strong>Com todo o amor que existe em mim. 💌</strong></p>
+    </div>
+  </div>
+
+  <audio id="somCarta" src="https://www.soundjay.com/misc/sounds/paper-rip-01.mp3"></audio>
+
+  <script>
+    function verificarSenha() {
+      var senha = document.getElementById("senha").value;
+      if (senha.toLowerCase() === "chocolate") {
+        document.getElementById("carta").style.display = "block";
+        document.getElementById("somCarta").play();
+        criarCoracoes();
+      } else {
+        alert("Senha incorreta 💔");
+      }
+    }
+
+    function criarCoracoes() {
+      setInterval(() => {
+        const coracao = document.createElement("div");
+        coracao.classList.add("heart");
+        coracao.innerHTML = "❤️";
+        coracao.style.left = Math.random() * 100 + "vw";
+        coracao.style.animationDuration = (Math.random() * 3 + 2) + "s";
+        document.body.appendChild(coracao);
+
+        setTimeout(() => { coracao.remove(); }, 5000);
+      }, 300);
+    }
+  </script>
+</body>
+</html>
